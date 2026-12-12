@@ -1,5 +1,5 @@
 // testNotify.js
-const { notifyConnection } = require("../utils/functions/functions");
+const { notifyConnection } = require("../src/utils/functions/functions");
 
 async function run() {
   console.log("=== Teste  notifyConnection conectar ===");

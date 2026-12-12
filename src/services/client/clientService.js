@@ -15,6 +15,7 @@ const fs = require("fs");
 const path = require("path");
 
 const activeClients = new Map();
+exports._activeClients = activeClients; // exposto para testes
 
 function initClient(id) {
   const client = new Client({
@@ -249,7 +250,7 @@ exports.disconnectClient = async (id) => {
   try {
     console.log(`::::: [service] disconnectClient -> ${id}`);
 
-    if (clientRepo.getClient(id)) {
+    if (await clientRepo.getClient(id)) {
       await clientRepo.setClient(id, { status: utils.STATE_DISCONNECTED });
     } else {
       throw new Error("NOT_ACTIVE");
